@@ -1,0 +1,60 @@
+Pregunta 01. Un método que lee datos del teclado con Scanner dentro de su cuerpo y calcula el área incumple el principio de:
+A) Alta cohesión, porque resuelve una sola tarea.
+B) Bajo acoplamiento, porque depende del resto del programa.
+C) Generalidad, porque solo sirve para un caso concreto.
+D) Finitud, porque no termina.
+ANSWER: B
+Pregunta 02. En la declaración public static double areaTriangulo(double base, double altura), los identificadores base y altura son:
+A) Argumentos.
+B) Parámetros formales.
+C) Variables de clase.
+D) Variables locales de main.
+ANSWER: B
+Pregunta 03. ¿Qué ocurre si en un método declarado void escribimos return 5;?
+A) Compila y devuelve 5 al llamante.
+B) Compila con aviso y devuelve 5.
+C) Error de compilación: int cannot be converted to void.
+D) Se ejecuta pero se ignora el valor.
+ANSWER: C
+Pregunta 04. ¿Qué muestra el siguiente código? public static void duplicar(int numero) { numero = numero * 2; System.out.println("Dentro: " + numero); } public static void main(String[] args) { int valor = 5; duplicar(valor); System.out.println("Fuera: " + valor); }
+A) Dentro: 10 / Fuera: 10
+B) Dentro: 10 / Fuera: 5
+C) Dentro: 5 / Fuera: 5
+D) Dentro: 5 / Fuera: 10
+ANSWER: B
+Pregunta 05. Dado el código: static int total = 100; public static void main(String[] args) { int total = 99; System.out.println(total); } ¿Qué imprime por pantalla?
+A) 100
+B) 99
+C) Error de compilación.
+D) 0
+ANSWER: B
+Pregunta 06. ¿Compila el siguiente par de métodos? public static int doble(int n) { return n * 2; } public static double doble(int n) { return n * 2.0; }
+A) Sí, es sobrecarga válida.
+B) No: mismo tipo y número de parámetros; el tipo de retorno no distingue.
+C) Sí, pero solo en JDK 21.
+D) No: falta la palabra static en el segundo.
+ANSWER: B
+Pregunta 07. ¿Qué devuelve el método factorial(4) si se define como: public static int factorial(int n) { if (n == 0 || n == 1) { return 1; } return n * factorial(n - 1); }
+A) 24
+B) 12
+C) 4
+D) StackOverflowError
+ANSWER: A
+Pregunta 08. ¿Qué ocurre al llamar a f(10) si f se define como: public static int f(int n) { if (n == 100) { return 1; } return n * f(n - 1); }
+A) Devuelve 10!
+B) Devuelve 1.
+C) StackOverflowError.
+D) Error de compilación.
+ANSWER: C
+Pregunta 09. ¿Qué devuelve suma(5) si se define como: public static int suma(int n) { if (n <= 1) { return 1; } return n + suma(n - 1); }
+A) 15
+B) 10
+C) 5
+D) 25
+ANSWER: A
+Pregunta 10. ¿Qué muestra el siguiente código? public class Orden { public static void saludar() { System.out.println("Hola"); } public static void main(String[] args) { System.out.println("Empiezo"); saludar(); System.out.println("Sigo"); } }
+A) Empiezo / Hola / Sigo
+B) Hola / Empiezo / Sigo
+C) Empiezo / Sigo / Hola
+D) Error de compilación: saludar está antes que main.
+ANSWER: A

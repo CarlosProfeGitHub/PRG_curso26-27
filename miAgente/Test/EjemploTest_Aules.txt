@@ -1,0 +1,210 @@
+Pregunta 01. Un algoritmo que solo resuelve el caso concreto en que la nota vale exactamente 5 incumple la característica de:
+A) Generalidad, porque debe servir para cualquier caso del problema.
+B) Finitud, porque debe terminar obligatoriamente tras un número determinado de pasos.
+C) Definibilidad, porque cada paso debe ser claro y no dar pie a dobles interpretaciones.
+D) Eficiencia, porque debe consumir el mínimo tiempo y recursos posibles.
+ANSWER: A
+Pregunta 02. ¿Qué característica se vulnera si un algoritmo incluye la instrucción «haz lo que quieras con el número»?
+A) Generalidad.
+B) Eficiencia.
+C) Definibilidad, porque el paso no admite una única interpretación.
+D) Finitud.
+ANSWER: C
+Pregunta 03. Según el método de Polya, probar el programa con distintos casos de prueba para corregir fallos pertenece a:
+A) La 1.ª fase: entender el problema.
+B) La 2.ª fase: trazar un plan.
+C) La 3.ª fase: ejecutar el plan.
+D) La 4.ª fase: revisar.
+ANSWER: D
+Pregunta 04. El compilador muestra el aviso possible lossy conversion from double to int . La causa es:
+A) Que a la variable le falta la palabra reservada static .
+B) Que se asigna un double a un int sin conversión explícita.
+C) Que el nombre de la variable está mal escrito.
+D) Que se asigna un double a un int sin conversión implícita.
+ANSWER: B
+Pregunta 05. El comando javac HolaMundo.java genera:
+A) Un fichero ejecutable específico del sistema operativo.
+B) Un fichero HolaMundo.class con el bytecode .
+C) El código fuente ya corregido de sus errores.
+D) Un informe con los errores y avisos del programa.
+ANSWER: B
+Pregunta 06. La clase public class HolaMundo está guardada en un fichero llamado Hola.java . Al compilar:
+A) Falla: el fichero debe llamarse HolaMundo.java .
+B) Compila sin avisos y genera Hola.class .
+C) Compila sin avisos y genera HolaMundo.class .
+D) Depende del sistema operativo: funciona en Windows y falla en Linux.
+ANSWER: A
+Pregunta 07. Si queremos comentar varias líneas de código no consecutivas y separadas por otras instrucciones que no queremos comentar.  usaremos:
+A) //
+B) /*  */
+C) # 
+D) /**  */
+ANSWER: A
+Pregunta 08. Una variable declarada dentro de un bloque { } :
+A) Es accesible desde todo el programa.
+B) Solo es accesible dentro de ese bloque.
+C) Solo existe si se declara como static .
+D) Solo existe si se declara como final .
+ANSWER: B
+Pregunta 09. En el fragmentofinal int MAX = 5;MAX = 60;ocurre lo siguiente:
+A) Compila y a partir de ese momento MAX vale 60.
+B) Compila y da un error en tiempo de ejecución.
+C) Compila con un aviso, pero MAX conserva el valor 50.
+D) No compila: una constante declarada con final no puede reasignarse.
+ANSWER: D
+Pregunta 10. Según las convenciones de Java, el nombre correcto para la constante que guarda el número máximo de intentos permitidos es:
+A) MAXIMO_INTENTOS
+B) maximoIntentos
+C) MaximoIntentos
+D) maximo_intentos
+ANSWER: A
+Pregunta 11. ¿Cuál de estos identificadores no es válido en Java?
+A) _precio
+B) precio5
+C) 3precio
+D) $precio
+ANSWER: C
+Pregunta 12. ¿Cuál de estas declaraciones no compila ?
+A) int miClase = 5;
+B) int class = 5;
+C) int contador = 10;
+D) double total = 0.0;
+ANSWER: B
+Pregunta 13. Dentro de un método main :int total;System.out.println(total);el compilador muestra el mensaje:
+A) ';' expected
+B) cannot find symbol
+C) variable total might not have been initialized
+D) no se ha declarado Scanner sc = new Scanner(Syste.in);
+ANSWER: C
+Pregunta 14. El rango de valores de un byte en Java es:
+A) 0 … 255
+B) −32.768 … 32.767
+C) −2.147.483.648 … 2.147.483.647
+D) −128 … 127
+ANSWER: D
+Pregunta 15. Tras la declaración char c = 99; la variable c …
+A) vale el carácter 'c' , porque 99 es su código en la tabla Unicode.
+B) vale el número 99 y no puede usarse en operaciones aritméticas.
+C) provoca un error de compilación, porque un char solo admite literales entre comillas simples.
+D) vale el carácter '3' .
+ANSWER: A
+Pregunta 16. ¿Qué valor devuelve la siguiente expresión?int nota = 7;int faltas = 4;System.out.println(nota >= 5 && !(faltas > 3)); 
+A) true, porque la nota es suficiente.
+B) false, porque faltas > 3 es verdadero y ! lo convierte en falso.
+C) true, porque el operador ! convierte toda la expresión en verdadera.
+D) false, porque la nota es inferior a 5.
+ANSWER: B
+Pregunta 17. La variable int n = 010; representa un:
+A) Literal entero decimal
+B) Literal entero hexadecimal
+C) Literal entero octal
+D) Literal entero binario
+ANSWER: C
+Pregunta 18. ¿Cuál de estas declaraciones no compila ?
+A) float pi = 3.14F;
+B) long grande = 5L;
+C) double cienMil = 1e5;
+D) float otro = 3.14;
+ANSWER: D
+Pregunta 19. Para comprobar si dos variables de tipo String contienen el mismo texto hay que utilizar:
+A) .equals() , porque == compara referencias y no el contenido.
+B) == , porque en los String compara directamente el contenido.
+C) compare() , porque == no admite operandos de tipo objeto.
+D) Da igual: en Java los String son tipos primitivos.
+ANSWER: A
+Pregunta 20. ¿Cómo se escribe el literal String que debe mostrar el texto Dice: "Hola" ?
+A) "Dice: "Hola""
+B) 'Dice: "Hola"'
+C) "Dice: \"Hola\""
+D) "Dice: '\"Hola\"'"
+ANSWER: C
+Pregunta 21. ¿Qué valor devuelve la siguiente expresión?int a = 6;int b = 12;System.out.println(!(a > 5 && b < 10));
+A) false, porque a > 5 es verdadero.
+B) true, porque la expresión interior es falsa.
+C) true, porque las dos condiciones son verdaderas.
+D) Se produce un error de compilación.
+ANSWER: B
+Pregunta 22. Con int a = 8, b = 5; la instrucción System.out.println(a/b); muestra por pantalla:
+A) 1.6
+B) 1.0
+C) 2
+D) 1
+ANSWER: D
+Pregunta 23. En un programa conScanner teclado = new Scanner(System.in); :int edad = teclado.nextInt();String nombre=teclado.nextLine();justo después de leer la edad, la variable nombre vale:
+A) una cadena vacía, porque a nextInt() le queda el salto de línea en el búfer.
+B) la línea que el usuario escriba después de introducir la edad.
+C) el mismo número de la edad, pero en formato de texto.
+D) el programa falla en tiempo de ejecución.
+ANSWER: A
+Pregunta 24. Con int y1 = 6, y2 = 8, y3 = 2; el valor de x = y1 + y2 / y3; es:
+A) 7
+B) 10
+C) 6
+D) 4
+ANSWER: B
+Pregunta 25. Tras ejecutarint a = 5, b;b = a++; ,los valores finales son:
+A) a = 5 y b = 5
+B) a = 5 y b = 6
+C) a = 6 y b = 5
+D) a = 6 y b = 6
+ANSWER: C
+int a = 5;int b = 8;int c = 3;System.out.println(a < b && b > 10 || !(c == 3));
+A) true
+B) Se produce un error de compilación.
+C) true, porque el operador ! convierte toda la expresión en verdadera.
+D) false
+ANSWER: D
+Pregunta 27. Con int j = 2; la expresión int k = j << 2; deja a k con el valor:
+A) 8
+B) 6
+C) 4
+D) 10
+ANSWER: A
+Pregunta 28. ¿Qué muestra el siguiente código?int x = 4;int y = 7;int z = 10;System.out.println(x > 5 || y < 10 && !(z <= 10));
+A) true
+B) false
+C) Se produce un error de compilación.
+D) Depende del orden en que se evalúen las condiciones.
+ANSWER: B
+Pregunta 29. ¿Qué muestra el siguiente código?int edad = 20;int nota = 4;int faltas = 2;System.out.println(    (edad >= 18 && nota >= 5)    || !(faltas > 3 || nota < 5));
+A) true
+B) Depende del valor de edad.
+C) false
+D) Se produce un error de compilación.
+ANSWER: C
+Pregunta 30. ¿Cuál de estas expresiones genera un número entero entre 1 y 6 , ambos incluidos?
+A) (int) (Math.random() * 6)
+B) (int) (Math.random() * 7) + 1
+C) (int) (Math.random() * 5) + 1
+D) (int) (Math.random() * 6) + 1
+ANSWER: D
+Traza01. ¿Qué muestra el siguiente código?public static void main(String[] args) {    int x = 2;    int y = 5;    int z = x++ * --y + ++x;    System.out.println(x + " " + y + " " + z);}
+A) 4 4 12
+B) 4 4 11
+C) 3 4 11
+D) 4 5 12
+ANSWER: A
+Traza02. ¿Qué muestra el siguiente código?public static void main(String[] args) {    int a = 3;    int b = a++ + ++a;    System.out.println(a + " " + b);}
+A) 5 8
+B) 4 8
+C) 5 7
+D) 4 7
+ANSWER: A
+Traza03. ¿Qué muestra el siguiente código?public static void main(String[] args) {    int n = 6;    int resultado = n-- - --n + n++;    System.out.println(n + " " + resultado);}
+A) 5 6
+B) 4 5
+C) 5 5
+D) 4 6
+ANSWER: A
+Traza04. ¿Qué muestra el siguiente código?public static void main(String[] args) {    int a = 4;    int b = 7;    boolean resultado = a++ > 4 && ++b > 7 || a == 5;    System.out.println(a + " " + b + " " + resultado);}
+A) 5 7 true
+B) 5 8 true
+C) 5 8 false
+D) 4 7 false
+ANSWER: A
+Traza05. ¿Qué muestra el siguiente código?public static void main(String[] args) {    int a = 5;    int b = 8;    int c = 3;    boolean resultado = !(a++ >= 5 && --b < 8) || ++c == 4;    System.out.println(a + " " + b + " " + c    + " " + resultado);}
+A) 6 7 4 true
+B) 6 7 3 false
+C) 6 8 4 true
+D) 5 7 4 false
+ANSWER: A

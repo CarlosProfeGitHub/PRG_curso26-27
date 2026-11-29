@@ -1,0 +1,60 @@
+Pregunta 01. Dado el código: int[] v = {10, 20, 30}; System.out.println(v[0] + " " + v[v.length - 1]); ¿Qué muestra por pantalla?
+A) 10 30
+B) 10 20
+C) 20 30
+D) Error de compilación.
+ANSWER: A
+Pregunta 02. Dado el código: int[] v = new int[3]; System.out.println(Arrays.toString(v)); ¿Qué muestra por pantalla?
+A) [0, 0, 0]
+B) [null, null, null]
+C) []
+D) Error de compilación.
+ANSWER: A
+Pregunta 03. Dado el código: public static void ponerOcho(int[] numeros) { numeros[0] = 8; } public static void main(String[] args) { int[] datos = {1, 2, 3}; ponerOcho(datos); System.out.println(datos[0]); } ¿Qué muestra por pantalla?
+A) 1
+B) 8
+C) 3
+D) Error de compilación.
+ANSWER: B
+Pregunta 04. Dado el código: int[] v = {2, 5, 3}; int total = 0; for (int i = v.length - 1; i >= 0; i--) { total = total * 10 + v[i]; } System.out.println(total); ¿Qué muestra por pantalla?
+A) 253
+B) 352
+C) 532
+D) 235
+ANSWER: B
+Pregunta 05. Dado el código: int[] datos = {5, 8, 3, 9, 0, 7}; int i = 0; boolean encontrado = false; while (i < datos.length && !encontrado) { if (datos[i] == 0) { encontrado = true; } else { i++; } } System.out.println(encontrado + " " + i); ¿Qué muestra por pantalla?
+A) true 4
+B) false 6
+C) true 5
+D) false 4
+ANSWER: A
+Pregunta 06. Dado el código: int[] v = {5, 2, 8, 1}; (se aplica seleccionDirecta) System.out.println(Arrays.toString(v)); ¿Qué muestra por pantalla?
+A) [1, 2, 5, 8]
+B) [5, 2, 8, 1]
+C) [1, 2, 8, 5]
+D) [8, 5, 2, 1]
+ANSWER: A
+Pregunta 07. Con un bucle for-each sobre un array, ¿qué NO se puede obtener directamente?
+A) El valor de cada elemento.
+B) La posición (índice) del elemento.
+C) La suma de todos los elementos.
+D) El máximo del array.
+ANSWER: B
+Pregunta 08. Dado el código: int[][] m = new int[5][4]; System.out.println(m.length + " " + m[0].length); ¿Qué muestra por pantalla?
+A) 5 4
+B) 4 5
+C) 5 5
+D) 4 4
+ANSWER: A
+Pregunta 09. Dado el código: int[] v = {1, 2, 3, 4}; System.out.println(v); ¿Qué muestra por pantalla?
+A) [1, 2, 3, 4]
+B) La dirección de memoria del array (p. ej. [I@1b6d3586).
+C) Error de compilación.
+D) 1 2 3 4
+ANSWER: B
+Pregunta 10. Dado el array ordenado {18, 21, 25, 30, 33, 36, 40, 45, 52, 60}, ¿qué devuelve la búsqueda binaria al buscar el valor 45 (devolviendo el índice m cuando se encuentra)?
+A) 7
+B) 5
+C) 45
+D) -1
+ANSWER: A
