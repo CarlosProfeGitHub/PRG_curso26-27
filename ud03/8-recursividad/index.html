@@ -1776,6 +1776,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#88-las-torres-de-hanoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8. Las torres de Hanoi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.8. Las torres de Hanoi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#en-qua-consiste-el-problema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En quá consiste el problema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#casos-de-la-recursion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Casos de la recursión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solucion-recursiva-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solución recursiva en Java
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#traza-para-4-discos-a-origen-b-auxiliar-c-destino" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traza para 4 discos (A = origen, B = auxiliar, C = destino)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3423,6 +3484,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#88-las-torres-de-hanoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8. Las torres de Hanoi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.8. Las torres de Hanoi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#en-qua-consiste-el-problema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En quá consiste el problema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#casos-de-la-recursion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Casos de la recursión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solucion-recursiva-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solución recursiva en Java
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#traza-para-4-discos-a-origen-b-auxiliar-c-destino" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traza para 4 discos (A = origen, B = auxiliar, C = destino)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3822,6 +3944,236 @@
 <p>Para el factorial, el bucle es claramente mejor. La recursividad brilla en <a href="../9-recursividad-practica/">§9.2</a>, con la búsqueda binaria.</p>
 </div>
 <hr />
+<h2 id="88-las-torres-de-hanoi">8.8. Las torres de Hanoi</h2>
+<p>Las <strong>torres de Hanoi</strong> son un rompecabezas clásico que se resuelve de forma muy elegante con recursividad.</p>
+<p><a href="https://www.geogebra.org/m/NqyWJVra" target="_blank">Acceso al juego de las Torres de Hanoi</a></p>
+<p align="center">
+  <img src="../imagenes/TorresHanoi.png" width="400">
+</p>
+
+<h3 id="en-qua-consiste-el-problema">En quá consiste el problema</h3>
+<p>Dispones de <strong>tres varillas</strong> (origen, auxiliar y destino) y <strong>n discos</strong> de distinto tamaño apilados en la varilla origen, de mayor a menor (el más grande abajo).</p>
+<p><strong>Objetivo:</strong> mover todos los discos a la varilla destino.</p>
+<p><strong>Reglas:</strong></p>
+<ol>
+<li>Solo se puede mover <strong>un disco cada vez</strong>.</li>
+<li>Solo se puede mover el disco que está <strong>arriba</strong> de una pila.</li>
+<li>Nunca se puede colocar un disco grande <strong>encima</strong> de uno más pequeño.</li>
+</ol>
+<div class="admonition ejemplo">
+<p class="admonition-title">Idea clave</p>
+<p>Para mover <code>n</code> discos de origen a destino, no hace falta pensar en todos los movimientos a la vez:</p>
+<ol>
+<li>Mueve <code>n - 1</code> discos de <strong>origen</strong> a <strong>auxiliar</strong> (usando destino como apoyo).</li>
+<li>Mueve el disco grande (el <code>n</code>) de <strong>origen</strong> a <strong>destino</strong>.</li>
+<li>Mueve los <code>n - 1</code> discos de <strong>auxiliar</strong> a <strong>destino</strong> (usando origen como apoyo).</li>
+</ol>
+<p>Fíjate: los pasos 1 y 3 son <strong>el mismo problema</strong>, pero con un disco menos. Ese es el caso recursivo.</p>
+</div>
+<h3 id="casos-de-la-recursion">Casos de la recursión</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Caso</th>
+<th style="text-align: left;">Condici?n</th>
+<th style="text-align: left;">Qu? hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Caso base</strong></td>
+<td style="text-align: left;"><code>n == 1</code></td>
+<td style="text-align: left;">Mueve ese disco directamente de origen a destino.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Caso recursivo</strong></td>
+<td style="text-align: left;"><code>n &gt; 1</code></td>
+<td style="text-align: left;">Resuelve el problema para <code>n - 1</code>, mueve el disco grande y vuelve a resolver para <code>n - 1</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="solucion-recursiva-en-java">Solución recursiva en Java</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span>
+<span class="normal"><a href="#__codelineno-7-15">15</a></span>
+<span class="normal"><a href="#__codelineno-7-16">16</a></span>
+<span class="normal"><a href="#__codelineno-7-17">17</a></span>
+<span class="normal"><a href="#__codelineno-7-18">18</a></span>
+<span class="normal"><a href="#__codelineno-7-19">19</a></span>
+<span class="normal"><a href="#__codelineno-7-20">20</a></span>
+<span class="normal"><a href="#__codelineno-7-21">21</a></span>
+<span class="normal"><a href="#__codelineno-7-22">22</a></span>
+<span class="normal"><a href="#__codelineno-7-23">23</a></span>
+<span class="normal"><a href="#__codelineno-7-24">24</a></span>
+<span class="normal"><a href="#__codelineno-7-25">25</a></span>
+<span class="normal"><a href="#__codelineno-7-26">26</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="cm">/**</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="cm"> * Muestra los movimientos necesarios para resolver las Torres de Hanoi.</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="cm"> *</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="cm"> * @param n       n?mero de discos</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="cm"> * @param origen  varilla de partida</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="cm"> * @param aux     varilla auxiliar</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="cm"> * @param destino varilla de llegada</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="cm"> */</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">hanoi</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">origen</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">aux</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">destino</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="w">    </span><span class="c1">// ---------- CASO BASE ----------</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Mover disco 1 de "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">origen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" a "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">destino</span><span class="p">);</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16"></a>
+<a id="__codelineno-7-17" name="__codelineno-7-17"></a><span class="w">    </span><span class="c1">// ---------- CASO RECURSIVO ----------</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18"></a><span class="w">    </span><span class="c1">// 1. Mover n-1 discos de origen a auxiliar</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19"></a><span class="w">    </span><span class="n">hanoi</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">origen</span><span class="p">,</span><span class="w"> </span><span class="n">destino</span><span class="p">,</span><span class="w"> </span><span class="n">aux</span><span class="p">);</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20"></a>
+<a id="__codelineno-7-21" name="__codelineno-7-21"></a><span class="w">    </span><span class="c1">// 2. Mover el disco grande a destino</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Mover disco "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" de "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">origen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" a "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">destino</span><span class="p">);</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23"></a>
+<a id="__codelineno-7-24" name="__codelineno-7-24"></a><span class="w">    </span><span class="c1">// 3. Mover n-1 discos de auxiliar a destino</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25"></a><span class="w">    </span><span class="n">hanoi</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">aux</span><span class="p">,</span><span class="w"> </span><span class="n">origen</span><span class="p">,</span><span class="w"> </span><span class="n">destino</span><span class="p">);</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Ejemplo de llamada:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">hanoi</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"B"</span><span class="p">,</span><span class="w"> </span><span class="s">"C"</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="traza-para-4-discos-a-origen-b-auxiliar-c-destino">Traza para 4 discos (A = origen, B = auxiliar, C = destino)</h3>
+<p>Para 4 discos se necesitan <code>2^4 - 1 = 15</code> movimientos.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Paso</th>
+<th style="text-align: left;">Movimiento</th>
+<th style="text-align: left;">Estado tras el movimiento (A, B, C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Disco 1: A -&gt; B</td>
+<td style="text-align: left;">A:[4,3,2] B:[1] C:[]</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Disco 2: A -&gt; C</td>
+<td style="text-align: left;">A:[4,3] B:[1] C:[2]</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Disco 1: B -&gt; C</td>
+<td style="text-align: left;">A:[4,3] B:[] C:[2,1]</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Disco 3: A -&gt; B</td>
+<td style="text-align: left;">A:[4] B:[3] C:[2,1]</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Disco 1: C -&gt; A</td>
+<td style="text-align: left;">A:[4,1] B:[3] C:[2]</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Disco 2: C -&gt; B</td>
+<td style="text-align: left;">A:[4,1] B:[3,2] C:[]</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Disco 1: A -&gt; B</td>
+<td style="text-align: left;">A:[4] B:[3,2,1] C:[]</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Disco 4: A -&gt; C</td>
+<td style="text-align: left;">A:[] B:[3,2,1] C:[4]</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">Disco 1: B -&gt; C</td>
+<td style="text-align: left;">A:[] B:[3,2] C:[4,1]</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Disco 2: B -&gt; A</td>
+<td style="text-align: left;">A:[2] B:[3] C:[4,1]</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">Disco 1: C -&gt; A</td>
+<td style="text-align: left;">A:[2,1] B:[3] C:[4]</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">Disco 3: B -&gt; C</td>
+<td style="text-align: left;">A:[2,1] B:[] C:[4,3]</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;">Disco 1: A -&gt; B</td>
+<td style="text-align: left;">A:[2] B:[1] C:[4,3]</td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">Disco 2: A -&gt; C</td>
+<td style="text-align: left;">A:[] B:[1] C:[4,3,2]</td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;">Disco 1: B -&gt; C</td>
+<td style="text-align: left;">A:[] B:[] C:[4,3,2,1]</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Cómo leer la traza</p>
+<ul>
+<li>Cada pila se muestra de abajo a arriba: <code>[4,3,2,1]</code> significa que el 4 está abajo y el 1 arriba.</li>
+<li>Observa el patrón: primero se mueve la "torre" de 3 discos a la varilla auxiliar (pasos 1-7), luego baja el disco 4 al destino (paso 8), y finalmente se mueve la torre de 3 discos encima del 4 (pasos 9-15).</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Crece muy rápido</p>
+<p>El número de movimientos es <code>2^n - 1</code>. Con pocos discos parece manejable, pero crece de forma exponencial:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Discos</th>
+<th style="text-align: center;">Movimientos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">7</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">1.023</td>
+</tr>
+<tr>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">1.048.575</td>
+</tr>
+</tbody>
+</table>
+<p>Por eso es un buen ejemplo para entender la potencia (y el coste) de la recursividad.</p>
+</div>
 
 
 
