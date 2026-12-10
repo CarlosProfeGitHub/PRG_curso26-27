@@ -2680,6 +2680,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#24-la-clase-de-utilidad-collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. La clase de utilidad Collections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4. La clase de utilidad Collections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#241-metodos-mas-usados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.1. Métodos más usados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#242-ejemplos-rapidos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2. Ejemplos rápidos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3391,6 +3430,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#24-la-clase-de-utilidad-collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. La clase de utilidad Collections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4. La clase de utilidad Collections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#241-metodos-mas-usados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.1. Métodos más usados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#242-ejemplos-rapidos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2. Ejemplos rápidos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3599,6 +3677,146 @@
 <li><strong><code>Stack</code> (Pilas):</strong> estructura de acceso LIFO (<em>Last In, First Out</em>).</li>
 <li><strong><code>Map</code> (Mapas):</strong> estructuras basadas en pares asociativos clave-valor (no derivan directamente de <code>Collection</code>, pero forman parte del JCF).</li>
 </ul>
+<h2 id="24-la-clase-de-utilidad-collections">2.4. La clase de utilidad <code>Collections</code></h2>
+<p>Además de la interfaz <code>Collection</code> (en singular), Java ofrece en <code>java.util</code> la clase <strong><code>Collections</code></strong> (en plural). Es una <strong>clase de utilidad</strong>: no se usa para crear colecciones, sino para trabajar con ellas mediante <strong>métodos estáticos</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title"><code>Collection</code> no es lo mismo que <code>Collections</code></p>
+<ul>
+<li><strong><code>Collection&lt;E&gt;</code></strong>: interfaz base del framework (define el comportamiento común).</li>
+<li><strong><code>Collections</code></strong>: clase con métodos estáticos de ayuda (<code>sort</code>, <code>reverse</code>, <code>max</code>...).</li>
+</ul>
+<p>No se instancia: se llama directamente como <code>Collections.metodo(...)</code>.</p>
+</div>
+<h3 id="241-metodos-mas-usados">2.4.1. Métodos más usados</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Método</th>
+<th style="text-align: left;">Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sort(lista)</code></td>
+<td style="text-align: left;">Ordena la lista (orden natural).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>reverse(lista)</code></td>
+<td style="text-align: left;">Invierte el orden de los elementos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>shuffle(lista)</code></td>
+<td style="text-align: left;">Mezcla los elementos al azar.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>max(coleccion)</code> / <code>min(coleccion)</code></td>
+<td style="text-align: left;">Devuelve el mayor o el menor elemento.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>frequency(coleccion, obj)</code></td>
+<td style="text-align: left;">Cuenta cuántas veces aparece un elemento.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>binarySearch(lista, clave)</code></td>
+<td style="text-align: left;">Busca un elemento en una lista <strong>ordenada</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>swap(lista, i, j)</code></td>
+<td style="text-align: left;">Intercambia dos posiciones.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>unmodifiableList(lista)</code></td>
+<td style="text-align: left;">Devuelve una vista de solo lectura.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Casi todos actúan sobre <code>List</code></p>
+<p>Métodos como <code>sort</code>, <code>reverse</code>, <code>shuffle</code>, <code>swap</code> o <code>binarySearch</code> necesitan una <code>List</code> (porque dependen de posiciones/orden). <code>min</code>, <code>max</code> y <code>frequency</code> funcionan con cualquier <code>Collection</code>.</p>
+</div>
+<h3 id="242-ejemplos-rapidos">2.4.2. Ejemplos rápidos</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span>
+<span class="normal"><a href="#__codelineno-2-20">20</a></span>
+<span class="normal"><a href="#__codelineno-2-21">21</a></span>
+<span class="normal"><a href="#__codelineno-2-22">22</a></span>
+<span class="normal"><a href="#__codelineno-2-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Collections</span><span class="p">;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">EjemploCollections</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">notas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">));</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="w">        </span><span class="n">Collections</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="n">notas</span><span class="p">);</span><span class="w">                    </span><span class="c1">// [4, 4, 7, 9, 10]</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Ordenada: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">notas</span><span class="p">);</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="w">        </span><span class="n">Collections</span><span class="p">.</span><span class="na">reverse</span><span class="p">(</span><span class="n">notas</span><span class="p">);</span><span class="w">                 </span><span class="c1">// [10, 9, 7, 4, 4]</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Invertida: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">notas</span><span class="p">);</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Máxima: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Collections</span><span class="p">.</span><span class="na">max</span><span class="p">(</span><span class="n">notas</span><span class="p">));</span><span class="w">      </span><span class="c1">// 10</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Mínima: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Collections</span><span class="p">.</span><span class="na">min</span><span class="p">(</span><span class="n">notas</span><span class="p">));</span><span class="w">      </span><span class="c1">// 4</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Veces que aparece el 4: "</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">Collections</span><span class="p">.</span><span class="na">frequency</span><span class="p">(</span><span class="n">notas</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">));</span><span class="w">                    </span><span class="c1">// 2</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20"></a><span class="w">        </span><span class="n">Collections</span><span class="p">.</span><span class="na">swap</span><span class="p">(</span><span class="n">notas</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">              </span><span class="c1">// intercambia posiciones 0 y 1</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Tras swap: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">notas</span><span class="p">);</span><span class="w">  </span><span class="c1">// [9, 10, 7, 4, 4]</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Collections</span><span class="p">;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">EjemploBusqueda</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nombres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"Ana"</span><span class="p">,</span><span class="w"> </span><span class="s">"Luis"</span><span class="p">,</span><span class="w"> </span><span class="s">"Marta"</span><span class="p">,</span><span class="w"> </span><span class="s">"Pepe"</span><span class="p">));</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="w">        </span><span class="n">Collections</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="n">nombres</span><span class="p">);</span><span class="w"> </span><span class="c1">// binarySearch requiere la lista ordenada</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Collections</span><span class="p">.</span><span class="na">binarySearch</span><span class="p">(</span><span class="n">nombres</span><span class="p">,</span><span class="w"> </span><span class="s">"Marta"</span><span class="p">);</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Marta está en la posición: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pos</span><span class="p">);</span><span class="w"> </span><span class="c1">// 2</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="w">        </span><span class="n">Collections</span><span class="p">.</span><span class="na">shuffle</span><span class="p">(</span><span class="n">nombres</span><span class="p">);</span><span class="w"> </span><span class="c1">// mezcla aleatoria (útil en juegos)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Mezclados: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nombres</span><span class="p">);</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition tip">
+<p class="admonition-title">Cuándo usarla</p>
+<p>Usa <code>Collections</code> cuando necesites una operación común sobre una colección y no quieras programarla a mano: ordenar, buscar el máximo, contar repeticiones o desordenar una lista. Es más rápido, más claro y menos propenso a errores.</p>
+</div>
 
 
 
