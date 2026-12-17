@@ -2679,7 +2679,7 @@
   <span class="md-ellipsis">
     
   
-    6. Pilas y colas
+    6. Colas (Queue) y pilas (Dequa)
   
 
     
@@ -3143,10 +3143,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#actividad-24-filtrado-seguro" class="md-nav__link">
+  <a href="#actividad-24-sistema-de-tickets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Actividad 24 · Filtrado seguro
+        Actividad 24 · Sistema de tickets
       
     </span>
   </a>
@@ -3154,10 +3154,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#actividad-25-diccionario-de-sinonimos" class="md-nav__link">
+  <a href="#actividad-25-cola-de-supermercado" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Actividad 25 · Diccionario de sinónimos
+        Actividad 25 · Cola de supermercado
       
     </span>
   </a>
@@ -3895,10 +3895,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#actividad-24-filtrado-seguro" class="md-nav__link">
+  <a href="#actividad-24-sistema-de-tickets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Actividad 24 · Filtrado seguro
+        Actividad 24 · Sistema de tickets
       
     </span>
   </a>
@@ -3906,10 +3906,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#actividad-25-diccionario-de-sinonimos" class="md-nav__link">
+  <a href="#actividad-25-cola-de-supermercado" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Actividad 25 · Diccionario de sinónimos
+        Actividad 25 · Cola de supermercado
       
     </span>
   </a>
@@ -4208,22 +4208,21 @@
 <li><strong>Historial completo:</strong> muestra todas las páginas almacenadas en la pila de retroceso.</li>
 <li><strong>Salir.</strong></li>
 </ol>
-<h4 id="actividad-24-filtrado-seguro">Actividad 24 · Filtrado seguro</h4>
-<p>Crea una lista <code>List&lt;Double&gt;</code> con 10 precios de productos introducidos por el usuario o generados aleatoriamente entre 5.0 y 100.0 €.</p>
-<p>Pide al usuario un <strong>precio mínimo</strong> (por ejemplo, 30.0 €). El objetivo es eliminar de la lista todos los precios que sean estrictamente inferiores a dicho umbral:</p>
+<h4 id="actividad-24-sistema-de-tickets">Actividad 24 · Sistema de tickets</h4>
+<p>Diseña un sistema para una ventanilla de atención al cliente utilizando una Queue (Cola) para almacenar los nombres de los clientes según llegan.</p>
+<p>Crea un menú interactivo con las siguientes opciones:</p>
 <ol>
-<li>Explica en un comentario por qué fallaría el programa si intentáramos eliminar los elementos mediante <code>lista.remove(precio)</code> dentro de un bucle <code>for-each</code> ordinario (haciendo mención a <code>ConcurrentModificationException</code>).</li>
-<li>Implementa la eliminación de forma segura utilizando un <strong><code>Iterator&lt;Double&gt;</code></strong> y su método <code>.remove()</code>.</li>
-<li>Vuelve a probar la misma lógica pero resolviéndolo en una sola línea mediante el método moderno <strong><code>.removeIf()</code></strong> y una expresión lambda.</li>
-<li>Muestra la lista final de precios resultante tras el filtrado.</li>
+<li><strong>Insertar cliente</strong>: Registra el nombre del cliente en la cola.</li>
+<li><strong>Atender cliente</strong>: Muestra el nombre del cliente que está siendo atendido y la lista de los clientes que quedan pendientes por atender.</li>
+<li><strong>Salir</strong>.</li>
 </ol>
-<h4 id="actividad-25-diccionario-de-sinonimos">Actividad 25 · Diccionario de sinónimos</h4>
-<p>Crea un sistema de consulta de sinónimos utilizando un mapa en el que a cada palabra clave le corresponde una lista dinámica de sinónimos: <code>Map&lt;String, List&lt;String&gt;&gt;</code>.</p>
+<h4 id="actividad-25-cola-de-supermercado">Actividad 25 · Cola de supermercado</h4>
+<p>Simula la fila de una caja rápida donde los clientes son atendidos estrictamente por orden de llegada (<code>Queue&lt;String&gt;</code>):</p>
 <ol>
-<li>Inicializa el mapa con al menos 4 palabras y sus correspondientes listas de sinónimos (ejemplo: <code>"rápido"</code> → <code>["veloz", "ágil", "ligero"]</code>, <code>"difícil"</code> → <code>["complejo", "arduo", "complicado"]</code>).</li>
-<li>Pide una palabra al usuario. Si existe en el mapa, muestra todos sus sinónimos.</li>
-<li>Si la palabra no existe en el diccionario, informa al usuario y dale la opción de añadirla pidiendo por teclado dos sinónimos para agregarla dinámicamente al mapa.</li>
-<li>Muestra el diccionario completo ordenado alfabéticamente por clave (usando un <code>TreeMap</code> o recorriendo con <code>entrySet()</code>) con formato claro y tabulado.</li>
+<li>Llegan 4 clientes a la cola.</li>
+<li>Atiende al primer cliente de la fila y muestra su nombre por pantalla</li>
+<li>Muestra quién es el nuevo "primero" de la fila, pero sin atenderlo todavía.</li>
+<li>Añade un nuevo cliente al final de la fila y muestra el tamaño total de la cola en ese momento.</li>
 </ol>
 <hr />
 
